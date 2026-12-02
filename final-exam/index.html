@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>IPT1 Final Examination</title>
+<style>
+  :root{
+    --ink:#1b2333; --muted:#5d6779; --line:#d9dee7; --bg:#f4f6fa; --card:#fff;
+    --brand:#1f3a68; --brand-2:#2c5aa0; --ok:#1f7a4d; --warn:#b26a00; --bad:#b3261e;
+    --sel:#e8f0fc; --radius:12px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .hidden{display:none !important}
+  button{font:inherit;cursor:pointer}
+  .wrap{max-width:860px;margin:0 auto;padding:20px 16px 80px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  h1{font-size:1.5rem;margin:0 0 4px;color:var(--brand)}
+  h2{font-size:1.15rem;margin:0 0 12px}
+  .sub{color:var(--muted);margin:0 0 20px}
+  label{display:block;font-weight:600;margin:14px 0 6px}
+  input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+  input:focus,select:focus{outline:2px solid var(--brand-2);border-color:transparent}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:560px){.row2{grid-template-columns:1fr}}
+  .btn{background:var(--brand);color:#fff;border:0;border-radius:8px;padding:12px 20px;font-weight:600}
+  .btn:hover{background:var(--brand-2)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--line)}
+  .btn.danger{background:var(--bad)}
+  .rules{background:#f8fafd;border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:20px 0}
+  .rules ul{margin:6px 0 0;padding-left:20px}
+  .rules li{margin:4px 0}
+  .check{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+  .check input{width:auto;margin-top:5px}
+  .err{color:var(--bad);font-weight:600;margin-top:14px;min-height:1.4em}
+  .demo{background:#fff4e0;border:1px solid #f0c27a;color:#7a4b00;border-radius:8px;padding:8px 12px;margin-bottom:16px;font-size:.92rem}
+
+  /* exam header */
+  .bar{position:sticky;top:0;z-index:20;background:var(--brand);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  .bar .in{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .bar .who{font-size:.9rem;opacity:.9;flex:1;min-width:160px;line-height:1.3}
+  .pill{background:rgba(255,255,255,.14);border-radius:999px;padding:5px 12px;font-size:.9rem;font-weight:600;white-space:nowrap}
+  .timer{font-variant-numeric:tabular-nums;font-size:1.15rem}
+  .timer.low{background:#fbe3a6;color:#5c3b00}
+  .timer.crit{background:#ffd6d3;color:var(--bad);animation:pulse 1s infinite}
+  @keyframes pulse{50%{opacity:.6}}
+  .pill.away{background:#ffd6d3;color:var(--bad)}
+  .progress{height:4px;background:rgba(255,255,255,.2)}
+  .progress i{display:block;height:100%;background:#8fd3a8;width:0;transition:width .3s}
+  .fsbar{background:#fff4e0;color:#7a4b00;border-bottom:1px solid #f0c27a;text-align:center;padding:6px 10px;font-size:.92rem}
+  .fsbar button{background:none;border:0;color:var(--brand);font-weight:700;text-decoration:underline}
+
+  /* question */
+  .qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:var(--muted);font-size:.92rem}
+  .flag{background:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--muted)}
+  .flag.on{background:#fff4e0;border-color:#f0c27a;color:#7a4b00}
+  .qtext{font-size:1.1rem;font-weight:600;margin:0 0 14px}
+  pre.code{background:#1e2533;color:#e6edf6;padding:14px 16px;border-radius:8px;overflow:auto;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:0 0 16px;white-space:pre}
+  .choices{display:grid;gap:10px}
+  .choice{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--ink)}
+  .choice:hover{border-color:var(--brand-2)}
+  .choice.on{border-color:var(--brand-2);background:var(--sel)}
+  .choice .k{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:.9rem;color:var(--muted)}
+  .choice.on .k{background:var(--brand-2);border-color:var(--brand-2);color:#fff}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin-top:22px}
+  .grid button{height:40px;border:1px solid var(--line);border-radius:8px;background:#fff;font-weight:600;color:var(--muted);position:relative}
+  .grid button.done{background:#e3f1e8;border-color:#a9d4b8;color:var(--ok)}
+  .grid button.cur{outline:2px solid var(--brand-2)}
+  .grid button.fl::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:#e09b2d}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.85rem;color:var(--muted);margin-top:10px}
+  .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:#fff;border:1px solid var(--line)}
+  .legend .l-done::before{background:#e3f1e8;border-color:#a9d4b8}
+  .legend .l-fl::before{background:#e09b2d;border-color:#e09b2d;border-radius:50%}
+  .noselect{-webkit-user-select:none;user-select:none}
+
+  /* overlays */
+  .overlay{position:fixed;inset:0;z-index:50;background:rgba(15,20,32,.65);display:grid;place-items:center;padding:16px}
+  .modal{background:#fff;border-radius:14px;max-width:460px;width:100%;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+  .modal.alert{border-top:6px solid var(--bad)}
+  .modal h2{margin-bottom:8px}
+  .modal .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+  .big{font-size:2.6rem;font-weight:800;color:var(--bad);line-height:1;margin:6px 0}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;z-index:60;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+  .done-icon{width:64px;height:64px;border-radius:50%;background:#e3f1e8;color:var(--ok);display:grid;place-items:center;font-size:2rem;margin-bottom:12px}
+  .muted{color:var(--muted)}
+  .spinner{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;vertical-align:-3px;margin-right:6px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<!-- ============================ START SCREEN ============================ -->
+<section id="scr-start" class="wrap">
+  <div class="card">
+    <div id="demo-note" class="demo hidden">Preview mode: no server is connected, so this runs 3 sample questions and nothing is recorded. Paste your Apps Script URL into <code>API_URL</code> to go live.</div>
+    <h1>IPT1 Final Examination</h1>
+    <p class="sub">Integrative Programming and Technologies 1 · BSIT 2A &amp; 2B · First Semester, AY 2026–2027<br>Prof. Rowell John B. Artiaga, DIT</p>
+
+    <form id="f-start" autocomplete="off">
+      <label for="in-name">Full name (Last name, First name)</label>
+      <input id="in-name" required maxlength="80" placeholder="Dela Cruz, Juan">
+      <div class="row2">
+        <div>
+          <label for="in-id">Student ID</label>
+          <input id="in-id" required maxlength="20" placeholder="e.g. 2024-01234">
+        </div>
+        <div>
+          <label for="in-sec">Section</label>
+          <select id="in-sec" required>
+            <option value="">Choose…</option>
+            <option>BSIT 2A</option>
+            <option>BSIT 2B</option>
+          </select>
+        </div>
+      </div>
+      <label for="in-code">Access code (your instructor will announce it)</label>
+      <input id="in-code" required maxlength="30" autocapitalize="characters">
+
+      <div class="rules">
+        <strong>Before you start</strong>
+        <ul>
+          <li><b>40 multiple-choice items, 45 minutes.</b> The timer starts when you click Start and keeps running if you close or refresh the page.</li>
+          <li>When time runs out, your answers are <b>submitted automatically</b>.</li>
+          <li>Items and choices appear in a different order for each student.</li>
+          <li><b>Stay on this page.</b> Switching tabs, opening another app, or leaving full screen is <b>recorded with the time and duration</b> and reported to your instructor.</li>
+          <li>Copying, pasting, and right-clicking are disabled.</li>
+          <li>You can move between items and change answers until you submit. You can submit only once.</li>
+        </ul>
+      </div>
+      <label class="check"><input type="checkbox" id="in-agree" required> I understand the rules, and I will answer this exam on my own.</label>
+
+      <div class="err" id="start-err" role="alert"></div>
+      <button class="btn" id="btn-start" type="submit">Start exam</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============================ EXAM SCREEN ============================ -->
+<section id="scr-exam" class="hidden">
+  <div class="bar">
+    <div class="in">
+      <div class="who"><b id="h-name"></b><br><span id="h-meta"></span></div>
+      <span class="pill" id="h-count">0 / 40 answered</span>
+      <span class="pill" id="h-away" title="Times you left this page">Tab switches: 0</span>
+      <span class="pill timer" id="h-timer" aria-live="off">45:00</span>
+    </div>
+    <div class="progress"><i id="h-prog"></i></div>
+  </div>
+  <div class="fsbar hidden" id="fsbar">You left full screen (recorded). <button type="button" id="btn-fs">Return to full screen</button></div>
+
+  <div class="wrap">
+    <div class="card noselect" id="qcard">
+      <div class="qhead"><span id="q-num"></span><button type="button" class="flag" id="btn-flag">⚑ Flag for review</button></div>
+      <p class="qtext" id="q-text"></p>
+      <pre class="code hidden" id="q-code"></pre>
+      <div class="choices" id="q-choices" role="radiogroup"></div>
+      <div class="nav">
+        <button type="button" class="btn ghost" id="btn-prev">← Previous</button>
+        <button type="button" class="btn ghost" id="btn-next">Next →</button>
+      </div>
+      <div class="grid" id="q-grid" aria-label="Jump to item"></div>
+      <div class="legend"><span class="l-done">Answered</span><span>Not yet</span><span class="l-fl">Flagged</span></div>
+    </div>
+    <div style="text-align:right;margin-top:16px"><button type="button" class="btn" id="btn-submit">Submit exam</button></div>
+  </div>
+</section>
+
+<!-- ============================ DONE SCREEN ============================ -->
+<section id="scr-done" class="wrap hidden">
+  <div class="card">
+    <div class="done-icon">✓</div>
+    <h1>Exam submitted</h1>
+    <p id="done-msg" class="sub"></p>
+    <p id="done-score" class="hidden" style="font-size:1.3rem;font-weight:700"></p>
+    <p class="muted" id="done-meta"></p>
+    <p class="muted">You may close this page.</p>
+  </div>
+</section>
+
+<!-- ============================ OVERLAYS ============================ -->
+<div class="overlay hidden" id="ov-away">
+  <div class="modal alert" role="alertdialog" aria-labelledby="away-t">
+    <h2 id="away-t">⚠ You left the exam page</h2>
+    <div class="big" id="away-n">#1</div>
+    <p id="away-msg"></p>
+    <p class="muted">Every tab switch is recorded with its time and duration and is reported to your instructor. Your timer kept running.</p>
+    <div class="actions"><button class="btn" id="btn-away-ok" type="button">Return to exam</button></div>
+  </div>
+</div>
+
+<div class="overlay hidden" id="ov-confirm">
+  <div class="modal" role="dialog" aria-labelledby="cf-t">
+    <h2 id="cf-t">Submit your exam?</h2>
+    <p id="cf-msg"></p>
+    <div class="actions">
+      <button class="btn ghost" id="btn-cf-no" type="button">Keep answering</button>
+      <button class="btn" id="btn-cf-yes" type="button">Submit now</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay hidden" id="ov-sending">
+  <div class="modal" role="dialog" aria-labelledby="sd-t">
+    <h2 id="sd-t">Submitting…</h2>
+    <p id="sd-msg" class="muted">Sending your answers. Do not close this page.</p>
+    <div class="actions hidden" id="sd-actions"><button class="btn" id="btn-retry" type="button">Try again</button></div>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast"></div>
+
+<script>
+/* ============================== CONFIG ==============================
+   Paste the Web app URL from Apps Script (Deploy → Manage deployments),
+   ending in /exec. Leave blank to preview the page with 3 sample items. */
+const API_URL = 'https://script.google.com/macros/s/AKfycbz1squgweREXEKUBzF-eX0sJB9cCNaFLAPXrS8iumTZtTiiVhqpdcQLBNP9sP0RfEzF6Q/exec';
+/* ==================================================================== */
+
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const DEMO = !API_URL || /[?&]demo\b/.test(location.search);
+  const STORE = 'ipt1-final-2026:';
+
+  const S = {                       // exam state
+    student: null, code: '', questions: [], order: [], idx: 0,
+    answers: {}, flags: {}, events: [],
+    counts: { tabSwitches: 0, secondsAway: 0, fullscreenExits: 0, copyPaste: 0 },
+    deadline: 0, offset: 0, durationMin: 45, submitted: false, submitting: false,
+    away: false, awayStart: 0, warned: {}
+  };
+
+  /* ---------------- storage (wrapped: storage can be blocked) ---------------- */
+  const save = () => {
+    if (!S.student) return;
+    try {
+      localStorage.setItem(STORE + S.student.studentId, JSON.stringify({
+        answers: S.answers, flags: S.flags, events: S.events, counts: S.counts, idx: S.idx, submitted: S.submitted
+      }));
+    } catch (e) {}
+  };
+  const load = id => { try { return JSON.parse(localStorage.getItem(STORE + id) || 'null'); } catch (e) { return null; } };
+
+  /* ---------------- seeded shuffle: same order for a student on any device ---------------- */
+  const hash = s => { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+  const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const shuffle = (arr, r) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  /* ---------------- server ---------------- */
+  async function api(payload) {
+    // text/plain avoids a CORS preflight, which Apps Script cannot answer
+    const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload), redirect: 'follow' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.json();
+  }
+
+  const DEMO_QS = [
+    { id: 'S1', q: 'Sample: which status code means a new resource was created?', code: '', c: ['201 Created', '200 OK', '404 Not Found', '500 Server Error'] },
+    { id: 'S2', q: 'Sample: what does this print?', code: 'console.log(2 + "2");', c: ['"22"', '4', 'NaN', 'An error'] },
+    { id: 'S3', q: 'Sample: which framework uses Dart?', code: '', c: ['Flutter', 'React Native', 'Xamarin', 'Angular'] }
+  ];
+
+  /* ---------------- start ---------------- */
+  if (DEMO) $('demo-note').classList.remove('hidden');
+
+  $('f-start').addEventListener('submit', async e => {
+    e.preventDefault();
+    const err = $('start-err'); err.textContent = '';
+    const student = {
+      name: $('in-name').value.trim().replace(/\s+/g, ' '),
+      studentId: $('in-id').value.trim().toUpperCase(),
+      section: $('in-sec').value
+    };
+    const code = $('in-code').value.trim();
+    if (!/^[A-Z0-9-]{4,20}$/.test(student.studentId)) { err.textContent = 'Enter a valid Student ID (letters, numbers and dashes only).'; return; }
+    if (student.name.length < 3) { err.textContent = 'Enter your full name.'; return; }
+
+    const btn = $('btn-start'); btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>Starting…';
+    try { if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen(); } catch (x) {}
+    try {
+      let r;
+      if (DEMO) r = { ok: true, startedAt: Date.now(), serverNow: Date.now(), durationMin: 45, questions: DEMO_QS };
+      else {
+        // retry a few times: many students start at the same moment
+        for (let attempt = 0; attempt < 3; attempt++) {
+          try { r = await api({ action: 'start', code, ua: navigator.userAgent, ...student }); break; }
+          catch (x) { if (attempt === 2) throw x; await new Promise(res => setTimeout(res, 1000 + Math.random() * 2000)); }
+        }
+      }
+      if (!r.ok) throw new Error(r.error || 'Could not start.');
+      begin(student, code, r);
+    } catch (x) {
+      err.textContent = x.message === 'Failed to fetch' ? 'Cannot reach the exam server. Check your internet connection and try again.' : x.message;
+      btn.disabled = false; btn.textContent = 'Start exam';
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    }
+  });
+
+  function begin(student, code, r) {
+    S.student = student; S.code = code; S.durationMin = r.durationMin;
+    S.questions = r.questions;
+    S.offset = r.serverNow - Date.now();
+    S.deadline = r.startedAt + r.durationMin * 60000;
+    const seed = hash(student.studentId + '|ipt1-final');
+    S.order = shuffle(S.questions.map((_, i) => i), rng(seed));
+    S.questions.forEach(q => { q.view = shuffle(q.c.map((_, i) => i), rng(hash(student.studentId + '|' + q.id))); });
+
+    const prev = load(student.studentId);
+    if (prev) Object.assign(S, { answers: prev.answers || {}, flags: prev.flags || {}, events: prev.events || [], counts: Object.assign(S.counts, prev.counts || {}), idx: prev.idx || 0 });
+    logEvent(r.resumed || prev ? 'resumed' : 'started');
+
+    $('h-name').textContent = student.name;
+    $('h-meta').textContent = student.studentId + ' · ' + student.section;
+    $('scr-start').classList.add('hidden');
+    $('scr-exam').classList.remove('hidden');
+    buildGrid(); render(); updateAway(); tick();
+    S.timer = setInterval(tick, 500);
+    watch();
+  }
+
+  /* ---------------- rendering ---------------- */
+  const LETTERS = 'ABCD';
+  function render() {
+    const q = S.questions[S.order[S.idx]];
+    $('q-num').textContent = 'Item ' + (S.idx + 1) + ' of ' + S.questions.length;
+    $('q-text').textContent = q.q;
+    const code = $('q-code');
+    code.textContent = q.code || ''; code.classList.toggle('hidden', !q.code);
+    const box = $('q-choices'); box.innerHTML = '';
+    q.view.forEach((orig, pos) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'choice' + (S.answers[q.id] === orig ? ' on' : '');
+      b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', S.answers[q.id] === orig);
+      const k = document.createElement('span'); k.className = 'k'; k.textContent = LETTERS[pos];
+      const t = document.createElement('span'); t.textContent = q.c[orig];
+      b.append(k, t);
+      b.onclick = () => { S.answers[q.id] = orig; save(); render(); };
+      box.append(b);
+    });
+    $('btn-flag').classList.toggle('on', !!S.flags[q.id]);
+    $('btn-prev').disabled = S.idx === 0;
+    $('btn-next').textContent = S.idx === S.questions.length - 1 ? 'Review →' : 'Next →';
+    const n = Object.keys(S.answers).length;
+    $('h-count').textContent = n + ' / ' + S.questions.length + ' answered';
+    $('h-prog').style.width = (100 * n / S.questions.length) + '%';
+    [...$('q-grid').children].forEach((g, i) => {
+      const id = S.questions[S.order[i]].id;
+      g.className = (S.answers[id] !== undefined ? 'done ' : '') + (S.flags[id] ? 'fl ' : '') + (i === S.idx ? 'cur' : '');
+    });
+  }
+  function buildGrid() {
+    const g = $('q-grid'); g.innerHTML = '';
+    S.order.forEach((_, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = i + 1; b.onclick = () => go(i); g.append(b); });
+  }
+  function go(i) { S.idx = Math.max(0, Math.min(S.questions.length - 1, i)); save(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  $('btn-prev').onclick = () => go(S.idx - 1);
+  $('btn-next').onclick = () => { if (S.idx === S.questions.length - 1) openConfirm(); else go(S.idx + 1); };
+  $('btn-flag').onclick = () => { const id = S.questions[S.order[S.idx]].id; S.flags[id] = !S.flags[id]; if (!S.flags[id]) delete S.flags[id]; save(); render(); };
+
+  /* ---------------- timer ---------------- */
+  const now = () => Date.now() + S.offset;
+  function tick() {
+    if (S.submitted) return;
+    const left = Math.max(0, S.deadline - now());
+    const m = Math.floor(left / 60000), s = Math.floor(left / 1000) % 60;
+    const t = $('h-timer');
+    t.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    t.classList.toggle('low', left <= 5 * 60000 && left > 60000);
+    t.classList.toggle('crit', left <= 60000);
+    [10, 5, 1].forEach(w => { if (left <= w * 60000 && left > (w * 60000 - 5000) && !S.warned[w]) { S.warned[w] = 1; toast(w + (w === 1 ? ' minute' : ' minutes') + ' left'); } });
+    if (left === 0 && !S.submitting) { logEvent('time up'); doSubmit(true); }
+  }
+
+  /* ---------------- integrity watch ---------------- */
+  function watch() {
+    const leave = why => {
+      if (S.away || S.submitted) return;
+      S.away = true; S.awayStart = Date.now(); S.lastWhy = why;
+      S.counts.tabSwitches++;
+      logEvent('left page', why);
+      updateAway(); save();
+    };
+    const back = () => {
+      if (!S.away || S.submitted) return;
+      S.away = false;
+      const sec = Math.round((Date.now() - S.awayStart) / 1000);
+      S.counts.secondsAway += sec;
+      const ev = logEvent('returned', '', sec);
+      save();
+      showAway(sec, ev.at);
+      remote({ type: 'tab switch', seconds: sec, count: S.counts.tabSwitches, detail: S.lastWhy || '' });
+    };
+    document.addEventListener('visibilitychange', () => document.hidden ? leave('switched tab or minimized') : back());
+    window.addEventListener('blur', () => leave('window lost focus'));
+    window.addEventListener('focus', () => { if (!document.hidden) back(); });
+
+    document.addEventListener('fullscreenchange', () => {
+      if (S.submitted) return;
+      const out = !document.fullscreenElement;
+      $('fsbar').classList.toggle('hidden', !out);
+      if (out) { S.counts.fullscreenExits++; logEvent('left full screen'); save(); remote({ type: 'left full screen', count: S.counts.fullscreenExits }); }
+    });
+    $('btn-fs').onclick = () => document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {});
+
+    const block = e => { if (S.submitted) return; e.preventDefault(); S.counts.copyPaste++; logEvent(e.type + ' blocked'); save(); toast('Copy, paste and right-click are disabled'); };
+    ['copy', 'cut', 'paste', 'contextmenu'].forEach(t => document.addEventListener(t, block));
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && ['p', 's', 'u'].includes(e.key.toLowerCase())) { e.preventDefault(); }
+    });
+    window.addEventListener('beforeunload', e => { if (!S.submitted) { e.preventDefault(); e.returnValue = ''; } });
+  }
+  function showAway(sec, at) {
+    $('away-n').textContent = '#' + S.counts.tabSwitches;
+    $('away-msg').textContent = 'You were away for ' + sec + ' second' + (sec === 1 ? '' : 's') + ' (returned at ' + at + '). Total recorded switches: ' + S.counts.tabSwitches + '.';
+    $('ov-away').classList.remove('hidden');
+    updateAway();
+  }
+  $('btn-away-ok').onclick = () => $('ov-away').classList.add('hidden');
+  function updateAway() {
+    const p = $('h-away');
+    p.textContent = 'Tab switches: ' + S.counts.tabSwitches;
+    p.classList.toggle('away', S.counts.tabSwitches > 0);
+  }
+  function logEvent(type, detail, seconds) {
+    const ev = { at: new Date(now()).toLocaleTimeString('en-PH', { hour12: false }), type: type + (detail ? ' (' + detail + ')' : '') };
+    if (seconds !== undefined) ev.seconds = seconds;
+    S.events.push(ev);
+    return ev;
+  }
+  function remote(event) {
+    if (DEMO) return;
+    api({ action: 'log', studentId: S.student.studentId, name: S.student.name, event }).catch(() => {});
+  }
+  let toastT;
+  function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.remove('hidden'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.add('hidden'), 3000); }
+
+  /* ---------------- submit ---------------- */
+  function openConfirm() {
+    const blank = S.questions.length - Object.keys(S.answers).length;
+    const flagged = Object.keys(S.flags).length;
+    $('cf-msg').textContent = (blank ? 'You have ' + blank + ' unanswered item' + (blank > 1 ? 's' : '') + '. ' : 'All items are answered. ') +
+      (flagged ? flagged + ' item' + (flagged > 1 ? 's are' : ' is') + ' flagged for review. ' : '') + 'You cannot change your answers after submitting.';
+    $('ov-confirm').classList.remove('hidden');
+  }
+  $('btn-submit').onclick = openConfirm;
+  $('btn-cf-no').onclick = () => $('ov-confirm').classList.add('hidden');
+  $('btn-cf-yes').onclick = () => { $('ov-confirm').classList.add('hidden'); doSubmit(false); };
+  $('btn-retry').onclick = () => doSubmit(S.autoSubmitted);
+
+  async function doSubmit(auto) {
+    if (S.submitted || S.submitting) return;
+    S.submitting = true; S.autoSubmitted = auto;
+    $('ov-away').classList.add('hidden');
+    $('ov-sending').classList.remove('hidden');
+    $('sd-t').textContent = auto ? 'Time is up. Submitting…' : 'Submitting…';
+    $('sd-msg').textContent = 'Sending your answers. Do not close this page.';
+    $('sd-actions').classList.add('hidden');
+    if (auto) logEvent('auto-submitted');
+    const payload = { action: 'submit', ...S.student, answers: S.answers, events: S.events, counts: S.counts, autoSubmitted: !!auto };
+    let r, lastErr;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        r = DEMO ? { ok: true, message: 'Preview mode: nothing was recorded.' } : await api(payload);
+        if (r.ok) break;
+        lastErr = r.error; break;
+      } catch (x) { lastErr = 'Cannot reach the exam server.'; await new Promise(res => setTimeout(res, 1500 * (attempt + 1))); }
+    }
+    S.submitting = false;
+    if (!r || !r.ok) {
+      $('sd-t').textContent = 'Not submitted yet';
+      $('sd-msg').textContent = (lastErr || 'Something went wrong.') + ' Your answers are saved on this device. Check your connection, then click Try again. If it still fails, tell your instructor right away.';
+      $('sd-actions').classList.remove('hidden');
+      return;
+    }
+    S.submitted = true; save();
+    clearInterval(S.timer);
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    $('ov-sending').classList.add('hidden');
+    $('scr-exam').classList.add('hidden');
+    $('scr-done').classList.remove('hidden');
+    $('done-msg').textContent = (r.message || 'Your exam was recorded.') + (auto ? ' Time ran out, so it was submitted automatically.' : '');
+    if (r.score !== undefined) { $('done-score').textContent = 'Score: ' + r.score + ' / ' + r.total; $('done-score').classList.remove('hidden'); }
+    $('done-meta').textContent = S.student.name + ' · ' + S.student.studentId + ' · ' + S.student.section + ' · submitted ' + new Date(now()).toLocaleString('en-PH');
+  }
+})();
+</script>
+</body>
+</html>
