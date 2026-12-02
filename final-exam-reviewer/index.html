@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPT1 Final Exam · Coverage Outline &amp; Reviewer</title>
+<style>
+  :root{
+    --ink:#1b2333; --muted:#5d6779; --line:#d9dee7; --bg:#f4f6fa; --card:#fff;
+    --brand:#1f3a68; --brand-2:#2c5aa0; --ok:#1f7a4d; --bad:#b3261e; --sel:#e8f0fc; --radius:12px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .bar{position:sticky;top:0;z-index:20;background:var(--brand);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  .bar .in{max-width:900px;margin:0 auto;padding:10px 16px;display:flex;gap:6px;align-items:center;overflow-x:auto;white-space:nowrap}
+  .bar b{margin-right:10px}
+  .bar a{color:#fff;text-decoration:none;background:rgba(255,255,255,.14);border-radius:999px;padding:4px 12px;font-size:.88rem;font-weight:600}
+  .bar a:hover{background:rgba(255,255,255,.26)}
+  .wrap{max-width:900px;margin:0 auto;padding:24px 16px 80px}
+  header.hero{margin-bottom:20px}
+  h1{font-size:1.7rem;margin:0 0 4px;color:var(--brand)}
+  .sub{color:var(--muted);margin:0}
+  section.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin:0 0 18px}
+  h2{font-size:1.25rem;margin:0 0 12px;color:var(--brand)}
+  h3{font-size:1rem;margin:20px 0 8px}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 12px;padding-left:22px}
+  li{margin:4px 0}
+  .tbl{overflow-x:auto;margin:0 0 14px}
+  table{border-collapse:collapse;width:100%;font-size:.94rem}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#f8fafd;font-weight:700}
+  code{font:.9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#eef1f6;border-radius:4px;padding:1px 5px}
+  pre.code{background:#1e2533;color:#e6edf6;padding:12px 14px;border-radius:8px;overflow:auto;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:6px 0 12px;white-space:pre}
+  .note{background:#f8fafd;border:1px solid var(--line);border-left:4px solid var(--brand-2);border-radius:8px;padding:10px 14px;margin:0 0 14px}
+  ol.outline>li{margin-bottom:10px}
+  ol.outline ol{list-style:lower-alpha;margin-top:4px}
+  /* practice */
+  .q{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 12px}
+  .q .qt{font-weight:600;margin:0 0 10px}
+  .choices{display:grid;gap:8px}
+  .choice{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;background:#fff;border:1.5px solid var(--line);border-radius:9px;padding:9px 12px;color:var(--ink);font:inherit;cursor:pointer}
+  .choice:hover{border-color:var(--brand-2)}
+  .choice .k{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:.8rem;color:var(--muted)}
+  .choice.right{border-color:var(--ok);background:#e3f1e8}
+  .choice.right .k{background:var(--ok);border-color:var(--ok);color:#fff}
+  .choice.wrong{border-color:var(--bad);background:#fdecea}
+  .choice.wrong .k{background:var(--bad);border-color:var(--bad);color:#fff}
+  .fb{margin:8px 0 0;font-size:.92rem;font-weight:600;min-height:1em}
+  .fb.ok{color:var(--ok)} .fb.no{color:var(--bad)}
+  .score{position:sticky;bottom:12px;background:var(--ink);color:#fff;border-radius:999px;padding:8px 16px;width:max-content;margin:10px auto 0;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+  .btn{background:var(--brand);color:#fff;border:0;border-radius:8px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
+  .btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--line)}
+  .checklist{list-style:none;padding-left:0}
+  .checklist label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+  .checklist input{margin-top:6px}
+  footer{color:var(--muted);font-size:.85rem;text-align:center;margin-top:24px}
+  @media print{.bar,.score,.btn{display:none} section.card{break-inside:avoid-page;border:0;padding:0}}
+</style>
+</head>
+<body>
+
+<nav class="bar"><div class="in">
+  <b>IPT1 Reviewer</b>
+  <a href="#glance">At a glance</a>
+  <a href="#outline">Outline</a>
+  <a href="#part-a">Part A</a>
+  <a href="#part-b">Part B</a>
+  <a href="#part-c">Part C</a>
+  <a href="#part-d">Part D</a>
+  <a href="#part-e">Part E</a>
+  <a href="#practice">Practice</a>
+  <a href="#checklist">Checklist</a>
+</div></nav>
+
+<main class="wrap">
+
+<header class="hero">
+  <h1>IPT1 Final Exam · Coverage Outline &amp; Reviewer</h1>
+  <p class="sub">Integrative Programming and Technologies 1 · BSIT 2A &amp; 2B · First Semester, AY 2026–2027<br>
+  Prof. Rowell John B. Artiaga, DIT · Partido State University</p>
+</header>
+
+<section class="card" id="glance">
+  <h2>Exam at a glance</h2>
+  <p>The final exam has 40 multiple-choice items worth 1 point each, answered online in 45 minutes. It covers Weeks 1–15, with the biggest shares on Weeks 6–15.</p>
+  <div class="tbl"><table>
+    <tr><th>Part</th><th>Coverage</th><th>Items</th><th>Share</th></tr>
+    <tr><td>A</td><td>Foundations &amp; Interoperability (Weeks 1–3)</td><td>6</td><td>15%</td></tr>
+    <tr><td>B</td><td>Cross-Platform Development (Week 4)</td><td>5</td><td>12.5%</td></tr>
+    <tr><td>C</td><td>Services, Middleware &amp; Databases (Weeks 6–8) + JS on the server</td><td>9</td><td>22.5%</td></tr>
+    <tr><td>D</td><td>Cloud, Frontend-Backend &amp; Tools (Weeks 10–12) + fetch and the DOM</td><td>10</td><td>25%</td></tr>
+    <tr><td>E</td><td>JavaScript Essentials, DevOps &amp; Best Practices (Weeks 13–15)</td><td>10</td><td>25%</td></tr>
+  </table></div>
+  <ul>
+    <li>Every student gets the questions and choices in a different order.</li>
+    <li>The exam runs in full screen. Leaving the tab, exiting full screen and copy/paste attempts are logged.</li>
+    <li>Your timer runs on the server, so refreshing the page does not reset it. The exam submits itself when time runs out.</li>
+    <li>About one in three items show a short piece of code and ask what it does or prints.</li>
+  </ul>
+</section>
+
+<section class="card" id="outline">
+  <h2>Coverage outline</h2>
+  <p>Study these topics in this order. Each one points to the lesson or slides where it was taught.</p>
+  <ol class="outline">
+    <li><b>Part A · Foundations &amp; Interoperability (Weeks 1–3)</b>
+      <ol>
+        <li>What integrative programming is (Week 1)</li>
+        <li>Programming paradigms: procedural, object-oriented, functional; multi-paradigm languages (Week 2)</li>
+        <li>Static vs. dynamic typing; strong vs. weak typing; matching a language to a project (Week 2)</li>
+        <li>Interoperability; Cython; WebAssembly and JavaScript as the glue (Week 3)</li>
+      </ol></li>
+    <li><b>Part B · Cross-Platform Development (Week 4)</b>
+      <ol>
+        <li>Native vs. cross-platform vs. hybrid</li>
+        <li>Flutter, React Native, Xamarin / .NET MAUI: language and how each draws its UI</li>
+        <li>Choosing a framework based on the team's skills</li>
+      </ol></li>
+    <li><b>Part C · Services, Middleware &amp; Databases (Weeks 6–8)</b>
+      <ol>
+        <li>Monolith vs. microservices</li>
+        <li>REST: HTTP methods, URLs as nouns, status codes</li>
+        <li>JSON in and out of a server: <code>JSON.parse</code>, <code>express.json()</code> (JS Module, Lessons 3 and 6)</li>
+        <li>WebSocket and gRPC: when each fits</li>
+        <li>SQL injection and parameterized queries; SQL vs. NoSQL</li>
+      </ol></li>
+    <li><b>Part D · Cloud, Frontend-Backend &amp; Tools (Weeks 10–12)</b>
+      <ol>
+        <li>IaaS, PaaS, SaaS, FaaS; public, private, hybrid cloud</li>
+        <li>AWS / Azure / Google Cloud equivalents; shared responsibility</li>
+        <li>Deploying a server: <code>process.env.PORT</code>; working offline in a hybrid design</li>
+        <li>CORS; <code>fetch()</code>, Promises, <code>async/await</code>, <code>res.json()</code> (JS Module, Lesson 5)</li>
+        <li>DOM events with <code>addEventListener</code> (JS Module, Lesson 4)</li>
+        <li>Choosing a backend framework (Laravel, Django, Spring Boot)</li>
+      </ol></li>
+    <li><b>Part E · JavaScript Essentials, DevOps &amp; Best Practices (Weeks 13–15)</b>
+      <ol>
+        <li>Types and operators: <code>+</code>, <code>==</code> vs. <code>===</code>, <code>const</code> vs. <code>let</code> (Lesson 1)</li>
+        <li>Functions and arrow functions (Lesson 2)</li>
+        <li>Arrays, <code>map</code> / <code>filter</code> / <code>reduce</code>, <code>JSON.stringify</code> (Lesson 3)</li>
+        <li>Selecting elements; <code>textContent</code> vs. <code>innerHTML</code> (Lesson 4)</li>
+        <li>The event loop: <code>setTimeout</code> order (Lesson 5)</li>
+        <li>Express route parameters: <code>req.params</code> vs. <code>req.query</code> (Lesson 6)</li>
+        <li>Secrets in <code>.env</code>; CI with GitHub Actions (Weeks 13–14, Lesson 8)</li>
+      </ol></li>
+  </ol>
+</section>
+
+<section class="card" id="part-a">
+  <h2>Reviewer · Part A: Foundations &amp; Interoperability</h2>
+  <p><b>Integrative programming</b> connects different applications, languages and systems so they work as one solution. The tools for this are APIs, middleware and interoperability techniques.</p>
+  <p><b>Paradigms</b> are styles of solving a problem:</p>
+  <div class="tbl"><table>
+    <tr><th>Paradigm</th><th>Idea</th><th>Example in JavaScript</th></tr>
+    <tr><td>Procedural</td><td>Step-by-step instructions</td><td>A server startup script, line by line</td></tr>
+    <tr><td>Object-oriented</td><td>Data + behavior bundled in objects and classes</td><td><code>class Product { … }</code></td></tr>
+    <tr><td>Functional</td><td>Transform data with functions; no shared state</td><td><code>cart.map(…)</code>, <code>filter(…)</code>, <code>reduce(…)</code></td></tr>
+  </table></div>
+  <p>A <b>multi-paradigm</b> language (JavaScript, Python, C#) lets you mix all three in one project. A <b>pure function</b> always gives the same output for the same input and changes nothing outside itself.</p>
+  <h3>Typing</h3>
+  <div class="tbl"><table>
+    <tr><th>Language</th><th>Typing</th><th>Good fit</th></tr>
+    <tr><td>C#</td><td>Static, strong</td><td>Large enterprise systems; errors caught before running</td></tr>
+    <tr><td>Java</td><td>Static, strong</td><td>Enterprise and Android back ends</td></tr>
+    <tr><td>Python</td><td>Dynamic, strong</td><td>Data work, scripting, fast prototypes</td></tr>
+    <tr><td>JavaScript</td><td>Dynamic, weak</td><td>The web, front end and back end</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Static</b> = types are checked before the program runs. <b>Dynamic</b> = checked while it runs.</li>
+    <li><b>Strong</b> = the language refuses to silently mix types. <b>Weak</b> = it converts them for you (<code>"5" + 3</code> gives <code>"53"</code>).</li>
+  </ul>
+  <h3>Interoperability</h3>
+  <p>Interoperability means programs in different languages working together in one application. Choose it over a full rewrite when you want to reuse tested code and speed up only the slow part.</p>
+  <ul>
+    <li><b>Cython</b> is a superset of Python. It compiles to C and then to a native module (<code>.so</code> or <code>.pyd</code>). Use it to speed up one slow loop and keep the rest in Python. <code>cdef</code> declares C-typed variables, which is where the speed comes from.</li>
+    <li><b>WebAssembly (.wasm)</b> is a portable binary format that browsers run. C, C++ and Rust compile to it. JavaScript is the glue: it loads the .wasm module and calls its exported functions.</li>
+    <li>In the class benchmarks, Cython was about 26× faster than pure Python, but Wasm was only about 1.8× faster than JavaScript, because the browser already compiles JavaScript well.</li>
+  </ul>
+</section>
+
+<section class="card" id="part-b">
+  <h2>Reviewer · Part B: Cross-Platform Development</h2>
+  <p>Pick the approach by trading performance against the number of codebases, then pick the framework your team already knows.</p>
+  <div class="tbl"><table>
+    <tr><th>Approach</th><th>Codebases</th><th>How it works</th><th>Trade-off</th></tr>
+    <tr><td>Native</td><td>One per OS (Swift for iOS, Kotlin for Android)</td><td>Uses each platform's own SDK</td><td>Best performance and device access, but double the work</td></tr>
+    <tr><td>Cross-platform</td><td>One</td><td>One codebase built for Android and iOS</td><td>Less work; close to native speed</td></tr>
+    <tr><td>Hybrid</td><td>One</td><td>A web app inside a WebView wrapper</td><td>Easiest for web teams; weakest performance and native feel</td></tr>
+  </table></div>
+  <div class="tbl"><table>
+    <tr><th>Framework</th><th>Language</th><th>How the UI is drawn</th><th>Best for</th></tr>
+    <tr><td>Flutter</td><td>Dart</td><td>Draws every pixel with its own engine, so it looks the same on both platforms</td><td>Teams that want an identical custom UI</td></tr>
+    <tr><td>React Native</td><td>JavaScript / TypeScript</td><td>Controls real native components through a bridge</td><td>Teams that already know React</td></tr>
+    <tr><td>Xamarin / .NET MAUI</td><td>C#</td><td>Maps C# code to native controls</td><td>Teams that already use .NET</td></tr>
+  </table></div>
+  <p class="note"><b>Rule of thumb:</b> match the framework to the team's existing language. React skills point to React Native, C# / .NET skills point to .NET MAUI, and a team starting fresh with a custom design often picks Flutter.</p>
+</section>
+
+<section class="card" id="part-c">
+  <h2>Reviewer · Part C: Services, Middleware &amp; Databases</h2>
+  <p><b>Monolith vs. microservices.</b> A monolith is one app deployed as a unit: simple, but one bug can take down everything. Microservices split features into separate services that scale and deploy on their own. The cost is network calls that can be slow or fail, plus more to deploy and monitor.</p>
+  <p><b>REST</b> puts nouns in the URL and the action in the HTTP method.</p>
+  <div class="tbl"><table>
+    <tr><th>Method</th><th>Use</th><th>Example</th><th>Success code</th></tr>
+    <tr><td>GET</td><td>Read</td><td><code>GET /api/items/7</code></td><td>200 OK</td></tr>
+    <tr><td>POST</td><td>Create</td><td><code>POST /api/items</code></td><td>201 Created</td></tr>
+    <tr><td>PUT</td><td>Replace a whole record</td><td><code>PUT /api/items/7</code></td><td>200 OK</td></tr>
+    <tr><td>PATCH</td><td>Change part of a record</td><td><code>PATCH /api/items/7</code></td><td>200 OK</td></tr>
+    <tr><td>DELETE</td><td>Remove</td><td><code>DELETE /api/items/7</code></td><td>204 No Content</td></tr>
+  </table></div>
+  <p>Other codes to know: 400 Bad Request (bad input), 404 Not Found, 500 Internal Server Error.</p>
+  <p><b>Over-fetching</b> means getting fields you never use. <b>Under-fetching</b> means needing several requests for one screen. GraphQL fixes both, because the client asks for exactly the fields it needs.</p>
+  <h3>JSON on the server</h3>
+  <ul>
+    <li><code>JSON.parse(text)</code> turns JSON text into a JavaScript object. <code>JSON.stringify(obj)</code> does the reverse.</li>
+    <li><code>app.use(express.json())</code> lets Express read a JSON request body into <code>req.body</code>.</li>
+    <li><code>res.json({ … })</code> sends a JavaScript object back to the client as JSON.</li>
+  </ul>
+  <p><b>Middleware</b> runs between the request and the route. Every middleware must either call <code>next()</code> or send a response. If it does neither, the request hangs.</p>
+  <h3>Choosing a protocol</h3>
+  <div class="tbl"><table>
+    <tr><th>Need</th><th>Use</th></tr>
+    <tr><td>Public API that browsers call and cache</td><td>REST over HTTP</td></tr>
+    <tr><td>Server pushes updates instantly (chat, live boards)</td><td>WebSocket</td></tr>
+    <tr><td>Fast, frequent calls between back-end services</td><td>gRPC (Protocol Buffers over HTTP/2; no direct browser support)</td></tr>
+  </table></div>
+  <h3>Databases</h3>
+  <ul>
+    <li>Never glue user input into SQL text. This allows SQL injection:
+      <pre class="code">"DELETE FROM items WHERE id = " + req.params.id</pre>
+      Use a parameterized query instead: <code>DELETE FROM items WHERE id = ?</code></li>
+    <li>Use SQL when data must be exact and related (stock counts, grades). Use a NoSQL document store when records have different shapes (activity logs).</li>
+  </ul>
+</section>
+
+<section class="card" id="part-d">
+  <h2>Reviewer · Part D: Cloud, Frontend-Backend &amp; Tools</h2>
+  <p><b>Cloud service models.</b> The further down the table, the more the provider manages for you.</p>
+  <div class="tbl"><table>
+    <tr><th>Model</th><th>You manage</th><th>Provider manages</th><th>Example</th></tr>
+    <tr><td>IaaS</td><td>OS, runtime, code, data</td><td>Hardware, network, virtualization</td><td>Amazon EC2, Azure VM</td></tr>
+    <tr><td>PaaS</td><td>Code and data</td><td>OS, runtime, scaling</td><td>Azure App Service, Heroku</td></tr>
+    <tr><td>FaaS (serverless)</td><td>Single functions</td><td>Everything else; runs on demand, bills per request</td><td>AWS Lambda</td></tr>
+    <tr><td>SaaS</td><td>Only your settings and data</td><td>The whole app</td><td>Gmail, Google Docs</td></tr>
+  </table></div>
+  <p><b>Deployment models:</b> public cloud, private cloud, hybrid (your own servers + a public cloud as one system), multi-cloud (several providers).</p>
+  <h3>Same service, three providers</h3>
+  <div class="tbl"><table>
+    <tr><th>Service</th><th>AWS</th><th>Azure</th><th>Google Cloud</th></tr>
+    <tr><td>Virtual machine</td><td>EC2</td><td>Virtual Machines</td><td>Compute Engine</td></tr>
+    <tr><td>Object / file storage</td><td>S3</td><td>Blob Storage</td><td>Cloud Storage</td></tr>
+    <tr><td>Functions (FaaS)</td><td>Lambda</td><td>Functions</td><td>Cloud Functions</td></tr>
+    <tr><td>Managed SQL</td><td>RDS</td><td>SQL Database</td><td>Cloud SQL</td></tr>
+  </table></div>
+  <p><b>Shared responsibility:</b> the provider secures the cloud itself (buildings, hardware, virtualization). You secure what you put in it: access settings, public or private buckets, your code and data.</p>
+  <p><b>Deploying a Node server:</b> use <code>app.listen(process.env.PORT || 3000)</code>. The host picks the port and passes it in an environment variable.</p>
+  <p><b>Hybrid outages:</b> when the internet drops, the local server keeps working, queues new entries, and sends them in order with retries when the link returns.</p>
+  <h3>Front end talking to back end</h3>
+  <ul>
+    <li><b>CORS:</b> a page on <code>localhost:5173</code> calling an API on <code>localhost:3000</code> is a different origin. Fix it on the server with the <code>cors</code> middleware, allowing the page's origin.</li>
+    <li><b><code>fetch()</code></b> returns a Promise right away. Use <code>await</code> to get the response.</li>
+    <li><b><code>await res.json()</code></b> reads the response body and parses the JSON into an object or array.</li>
+    <li><code>fetch()</code> only rejects on network failure. A 404 or 500 is still a response, so check <code>res.ok</code> yourself.</li>
+    <li><b>Events:</b> <code>btn.addEventListener("click", save)</code> runs <code>save</code> on every click. Pass <code>save</code>, not <code>save()</code>.</li>
+  </ul>
+  <p><b>Back-end frameworks:</b> Laravel (PHP, cheap shared hosting, fast CRUD), Django (Python, admin panel built in), Spring Boot (Java, large enterprise). Angular and React are front-end, not back-end.</p>
+</section>
+
+<section class="card" id="part-e">
+  <h2>Reviewer · Part E: JavaScript Essentials, DevOps &amp; Best Practices</h2>
+  <p>Most Part E items show a few lines of code. Read them slowly and run similar code in the JS Essentials module before the exam.</p>
+  <h3>Types and operators (Lesson 1)</h3>
+  <div class="tbl"><table>
+    <tr><th>Code</th><th>Result</th><th>Why</th></tr>
+    <tr><td><code>"2" + 2</code></td><td><code>"22"</code></td><td><code>+</code> joins text if either side is a string</td></tr>
+    <tr><td><code>"6" - 2</code></td><td><code>4</code></td><td><code>-</code> only works on numbers, so <code>"6"</code> is converted</td></tr>
+    <tr><td><code>7 == "7"</code></td><td><code>true</code></td><td><code>==</code> converts types first</td></tr>
+    <tr><td><code>7 === "7"</code></td><td><code>false</code></td><td><code>===</code> also compares the type</td></tr>
+    <tr><td><code>const x = 1; x = 2;</code></td><td>TypeError</td><td><code>const</code> cannot be reassigned; use <code>let</code></td></tr>
+  </table></div>
+  <h3>Functions (Lesson 2)</h3>
+  <p><code>const double = n =&gt; n * 2;</code> is an arrow function. With one expression and no braces, the result is returned automatically. Truthy and falsy: <code>0</code>, <code>""</code>, <code>null</code>, <code>undefined</code> and <code>NaN</code> are falsy.</p>
+  <h3>Arrays, objects and JSON (Lesson 3)</h3>
+  <ul>
+    <li><code>map(fn)</code> returns a new array with <code>fn</code> applied to every element.</li>
+    <li><code>filter(fn)</code> keeps only the elements where <code>fn</code> returns true.</li>
+    <li><code>reduce(fn, start)</code> combines all elements into one value, such as a total.</li>
+    <li>Methods chain left to right: filter first, then map the result.</li>
+    <li><code>JSON.stringify(obj)</code> turns an object into JSON text to send. <code>JSON.parse(text)</code> turns it back.</li>
+  </ul>
+  <h3>The browser (Lesson 4)</h3>
+  <ul>
+    <li><code>document.querySelector("#id")</code> selects by id; <code>".class"</code> selects by class.</li>
+    <li>Use <code>textContent</code> for anything a user typed. <code>innerHTML</code> runs typed HTML and scripts, which allows XSS attacks.</li>
+  </ul>
+  <h3>Asynchronous code (Lesson 5)</h3>
+  <p><code>setTimeout(fn, 0)</code> still waits until all the normal lines have run. So this prints A, C, B:</p>
+  <pre class="code">console.log("A");
+setTimeout(() =&gt; console.log("B"), 0);
+console.log("C");</pre>
+  <h3>Express routes (Lesson 6)</h3>
+  <div class="tbl"><table>
+    <tr><th>Request</th><th>Route</th><th>Read it with</th></tr>
+    <tr><td><code>GET /api/students/42</code></td><td><code>/api/students/:id</code></td><td><code>req.params.id</code></td></tr>
+    <tr><td><code>GET /api/students?section=2A</code></td><td><code>/api/students</code></td><td><code>req.query.section</code></td></tr>
+    <tr><td><code>POST /api/students</code> with a JSON body</td><td><code>/api/students</code></td><td><code>req.body</code> (needs <code>express.json()</code>)</td></tr>
+  </table></div>
+  <h3>DevOps and best practices (Weeks 13–14, Lesson 8)</h3>
+  <ul>
+    <li>Secrets (passwords, API keys) go in a <code>.env</code> file read through <code>process.env</code>. List <code>.env</code> in <code>.gitignore</code> so it never reaches GitHub.</li>
+    <li><b>Continuous Integration (CI):</b> tests run on every push. A failing test fails the pipeline, and GitHub marks the commit with a red X.</li>
+    <li><b>Continuous Deployment (CD):</b> the app is deployed automatically, but only when the tests pass.</li>
+  </ul>
+</section>
+
+<section class="card" id="practice">
+  <h2>Practice questions</h2>
+  <p>These 16 questions are for practice only. They test the same ideas as the exam but are not the exam items. Click an answer to check it.</p>
+  <div id="quiz"></div>
+  <p><button class="btn ghost" id="reset" type="button">Reset answers</button></p>
+  <div class="score" id="score">Score: 0 / 16</div>
+</section>
+
+<section class="card" id="checklist">
+  <h2>Exam-day checklist</h2>
+  <ul class="checklist">
+    <li><label><input type="checkbox"> Retake the quizzes in JS Essentials Lessons 1–6, and run the code examples yourself</label></li>
+    <li><label><input type="checkbox"> Review the Week 2–4 concept checks and the Week 10–12 catch-up quiz</label></li>
+    <li><label><input type="checkbox"> Charge your device and test your internet connection before the exam opens</label></li>
+    <li><label><input type="checkbox"> Have your Student ID ready and type it the same way every time</label></li>
+    <li><label><input type="checkbox"> Close other tabs and apps, and stay on the exam page; switching away is logged</label></li>
+    <li><label><input type="checkbox"> Budget about one minute per item; flag hard items and come back to them</label></li>
+    <li><label><input type="checkbox"> Answer every item, because blank answers score zero and there is no penalty for guessing</label></li>
+    <li><label><input type="checkbox"> Use the review screen to check that all 40 items are answered before you submit</label></li>
+  </ul>
+</section>
+
+<footer>IPT1 · Integrative Programming and Technologies 1 · College of Engineering and Computational Sciences, Partido State University</footer>
+</main>
+
+<script>
+(function () {
+  // [question, code or "", [choices], index of correct choice, short explanation]
+  const QS = [
+    ["Which paradigm bundles data and behavior together in classes and objects?", "",
+      ["Functional", "Object-oriented", "Procedural", "Logic"], 1, "OOP groups data and the methods that act on it into objects."],
+    ["How is Python typed?", "",
+      ["Static and strong", "Dynamic and weak", "Dynamic and strong", "Static and weak"], 2, "Types are checked while it runs, and Python refuses to silently mix them."],
+    ["Which languages commonly compile to WebAssembly?", "",
+      ["C, C++ and Rust", "HTML and CSS", "SQL", "PHP only"], 0, "Compiled languages like C, C++ and Rust target .wasm."],
+    ["What is a hybrid mobile app?", "",
+      ["Two separate native apps", "A web app running inside a WebView wrapper", "A Flutter app", "A cloud server for mobile phones"], 1, "Hybrid apps wrap web code in a WebView."],
+    ["Why does a Flutter app look the same on Android and iOS?", "",
+      ["It uses each phone's native buttons", "It runs inside a web browser", "It draws its own UI with its own rendering engine", "It is written twice, once per platform"], 2, "Flutter paints every pixel itself instead of using native components."],
+    ["Which request follows REST conventions for removing item 12?", "",
+      ["GET /api/deleteItem/12", "POST /api/items/12/remove", "DELETE /api/items/12", "PUT /api/items?delete=12"], 2, "Noun in the URL, action in the method."],
+    ["What happens when a request passes through this middleware?", "app.use((req, res, next) => {\n  console.log(req.url);\n  next();\n});",
+      ["The request hangs", "The URL is logged, then the request continues to the route", "The server crashes", "The client receives the URL as the response"], 1, "It calls next(), so the request moves on."],
+    ["The client sends a form with a missing required field. Which status code fits best?", "",
+      ["201 Created", "400 Bad Request", "404 Not Found", "500 Internal Server Error"], 1, "400 means the client sent bad input."],
+    ["Google Docs is an example of which cloud service model?", "",
+      ["IaaS", "PaaS", "FaaS", "SaaS"], 3, "You just use the finished app: Software as a Service."],
+    ["What is the AWS equivalent of Azure Functions?", "",
+      ["Amazon S3", "Amazon EC2", "AWS Lambda", "Amazon RDS"], 2, "Lambda is AWS's Function as a Service."],
+    ["What does this print?", 'console.log("6" - 2);',
+      ['"62"', "4", "NaN", "An error"], 1, "Minus only works on numbers, so \"6\" becomes 6."],
+    ["What is the result of this expression?", "[5, 10, 15].filter(n => n > 5)",
+      ["[10, 15]", "[5, 10, 15]", "[true, true]", "25"], 0, "filter keeps only elements greater than 5."],
+    ["What is the result of this expression?", "[2, 4, 6].reduce((sum, n) => sum + n, 0)",
+      ["[2, 4, 6]", "0", "12", '"246"'], 2, "reduce adds them up starting from 0: 2 + 4 + 6 = 12."],
+    ["A client requests GET /api/items?type=water. Which expression gives \"water\"?", "",
+      ["req.params.type", "req.query.type", "req.body.type", "res.type"], 1, "Values after ? are query strings, read from req.query."],
+    ["In what order are the numbers printed?", "console.log(1);\nsetTimeout(() => console.log(2), 0);\nconsole.log(3);",
+      ["1, 2, 3", "2, 1, 3", "3, 2, 1", "1, 3, 2"], 3, "setTimeout waits until the normal lines finish."],
+    ["Where should a project's API key be kept?", "",
+      ["In the README", "In the front-end JavaScript", "In a .env file listed in .gitignore", "In a code comment"], 2, "Secrets go in .env, which never gets committed."]
+  ];
+  const L = "ABCD";
+  const box = document.getElementById("quiz");
+  const scoreEl = document.getElementById("score");
+  let picked = {};
+
+  function render() {
+    box.textContent = "";
+    QS.forEach((q, i) => {
+      const card = document.createElement("div"); card.className = "q";
+      const t = document.createElement("p"); t.className = "qt"; t.textContent = (i + 1) + ". " + q[0]; card.appendChild(t);
+      if (q[1]) { const pre = document.createElement("pre"); pre.className = "code"; pre.textContent = q[1]; card.appendChild(pre); }
+      const ch = document.createElement("div"); ch.className = "choices";
+      q[2].forEach((c, k) => {
+        const b = document.createElement("button"); b.type = "button"; b.className = "choice";
+        if (picked[i] !== undefined) {
+          if (k === q[3]) b.classList.add("right");
+          else if (k === picked[i]) b.classList.add("wrong");
+        }
+        const key = document.createElement("span"); key.className = "k"; key.textContent = L[k];
+        const tx = document.createElement("span"); tx.textContent = c;
+        b.append(key, tx);
+        b.onclick = () => { if (picked[i] === undefined) { picked[i] = k; render(); } };
+        ch.appendChild(b);
+      });
+      card.appendChild(ch);
+      const fb = document.createElement("p"); fb.className = "fb";
+      if (picked[i] !== undefined) {
+        const ok = picked[i] === q[3];
+        fb.classList.add(ok ? "ok" : "no");
+        fb.textContent = (ok ? "Correct. " : "Not quite. The answer is " + L[q[3]] + ". ") + q[4];
+      }
+      card.appendChild(fb);
+      box.appendChild(card);
+    });
+    const done = Object.keys(picked).length;
+    const right = Object.keys(picked).filter(i => picked[i] === QS[i][3]).length;
+    scoreEl.textContent = "Score: " + right + " / " + QS.length + (done < QS.length ? "  ·  " + (QS.length - done) + " left" : "  ·  done");
+  }
+  document.getElementById("reset").onclick = () => { picked = {}; render(); };
+  render();
+})();
+</script>
+</body>
+</html>
